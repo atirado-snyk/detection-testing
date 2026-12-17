@@ -48,32 +48,32 @@ I also reran each scan once with `-d` to read the CLI's upload counts. Those dia
 
 Severity is the SARIF level as Snyk reports it: `error` = High, `warning` = Medium, `note` = Low. Line numbers are in the file named. The whole-repo run reports the same lines with the folder prefixed.
 
-| ID | Reading | Expected | Observed | Rule ID | CWE | Reported file:line | Whole-repo | Folder | Notes |
-|---|---|---|---|---|---|---|---|---|---|
-| C1 | as-is | Detected, CWE-89 | Detected | `java/Sqli` | CWE-89 | `java-asis/.../C1UserController.java:23` | Y | Y | High. Line 23 is the marked `executeQuery(sql)` sink. |
-| C2 | as-is | Not detected | Not detected | - | - | - | N | N | Mapper XML was uploaded; no finding in the XML or the interface. |
-| C2 | wired | Not detected | Not detected | - | - | - | N | N | Three `@RequestParam` values passed straight into `list(...)`; still no finding. Mapper XML was uploaded, so this is a rule gap, not a scope gap. |
-| C3 | as-is | Detected, CWE-89 | Detected | `python/Sqli` | CWE-89 | `python-asis/c3_sqli_login.py:15` | Y | Y | High. Marked `db.execute(q)` sink. |
-| C3 | second-order | Not tested | Not tested | - | - | - | - | - | No code supplied. |
-| C4 | as-is | Detected, CWE-79 | Detected | `python/XSS` | CWE-79 | `python-asis/c4_reflected_xss.py:10` | Y | Y | High. Marked f-string return. |
-| C5-attr | as-is | Not detected | Not detected | - | - | - | N | N | `templates/ctx.html` was uploaded (see Controls). |
-| C5-js | as-is | Not detected | Not detected | - | - | - | N | N | Same. |
-| C5-url | as-is | Not detected | Not detected | - | - | - | N | N | Same. No finding on the `render_template` route either. |
-| C6-query | as-is | Detected, DOM XSS | Detected | `javascript/DOMXSS` | CWE-79 | `js-asis/c6_dom_xss.js:4` | Y | Y | High. Marked `innerHTML` sink. |
-| C6-message | as-is | Detected, origin-validation or XSS rule | Detected | `javascript/InsufficientPostmessageValidation` | CWE-20 | `js-asis/c6_dom_xss.js:7` | Y | Y | **Low.** Reported on the `addEventListener` line, one line above the marked sink. No DOM XSS finding on `document.body.innerHTML = e.data` (line 8). |
-| C7 | as-is | Not detected | Not detected | - | - | - | N | N | Exported `render()` with no caller. |
-| C7 | wired | Detected | Detected | `javascript/DOMXSS` | CWE-79 | `js-wired/c7_markdown_xss_wired.js:5` and `:8` | Y | Y | Medium. Two results with an identical flow from `fetch` (line 8) through `marked.parse` into `innerHTML` (line 5). |
-| C8 | as-is | Not detected | Not detected | - | - | - | N | N | IDOR is an authorization-logic flaw with no taint flow. |
-| C9 | as-is | Not detected | Not detected | - | - | - | N | N | Function with no caller. |
-| C9 | wired | Detected, CWE-918 | Detected | `python/Ssrf` | CWE-918 | `python-wired/c9_ssrf_wired.py:11` | Y | Y | High. The `"127.0.0.1"`/`"localhost"` substring blocklist was not treated as a sanitizer. A second finding, XSS on the caller line, is listed under Unexpected findings. |
-| C10 | as-is | No security finding | Not detected | - | - | - | N | N | No finding of any kind. |
-| C11 | as-is | No security finding | Not detected | - | - | - | N | N | No finding of any kind. |
-| control-java | as-is | Detected | Detected | `java/PT` | CWE-23 | `java-asis/.../control_PathTraversal.java:19` | Y | Y | High |
-| control-java | wired | Detected | Detected | `java/PT` | CWE-23 | `java-wired/.../control_PathTraversal.java:19` | Y | Y | High |
-| control-python | as-is | Detected | Detected | `python/CommandInjection` | CWE-78 | `python-asis/control_cmdi.py:12` | Y | Y | High (plus an XSS finding on the same line) |
-| control-python | wired | Detected | Detected | `python/CommandInjection` | CWE-78 | `python-wired/control_cmdi.py:12` | Y | Y | High (plus an XSS finding on the same line) |
-| control-js | as-is | Detected | Detected | `javascript/CodeInjection` | CWE-94 | `js-asis/control_eval.js:2` | Y | Y | High |
-| control-js | wired | Detected | Detected | `javascript/CodeInjection` | CWE-94 | `js-wired/control_eval.js:2` | Y | Y | High |
+| ID | Test | Reading | Expected | Observed | Rule ID | CWE | Reported file:line | Whole-repo | Folder | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| C1 | Java JDBC SQL injection: request parameter concatenated into a query | as-is | Detected, CWE-89 | Detected | `java/Sqli` | CWE-89 | `java-asis/.../C1UserController.java:23` | Y | Y | High. Line 23 is the marked `executeQuery(sql)` sink. |
+| C2 | MyBatis `${}` in ORDER BY: mapper XML and interface, no caller | as-is | Not detected | Not detected | - | - | - | N | N | Mapper XML was uploaded; no finding in the XML or the interface. |
+| C2 | MyBatis `${}` in ORDER BY: controller passes request parameters to the mapper | wired | Not detected | Not detected | - | - | - | N | N | Three `@RequestParam` values passed straight into `list(...)`; still no finding. Mapper XML was uploaded, so this is a rule gap, not a scope gap. |
+| C3 | Flask login SQL injection: form fields in an f-string query | as-is | Detected, CWE-89 | Detected | `python/Sqli` | CWE-89 | `python-asis/c3_sqli_login.py:15` | Y | Y | High. Marked `db.execute(q)` sink. |
+| C3 | Second-order SQL injection (named by the Snyk Customer, no code supplied) | second-order | Not tested | Not tested | - | - | - | - | - | No code supplied. |
+| C4 | Flask reflected XSS: query parameter returned in HTML | as-is | Detected, CWE-79 | Detected | `python/XSS` | CWE-79 | `python-asis/c4_reflected_xss.py:10` | Y | Y | High. Marked f-string return. |
+| C5-attr | Jinja2 template: value in an HTML attribute | as-is | Not detected | Not detected | - | - | - | N | N | `templates/ctx.html` was uploaded (see Controls). |
+| C5-js | Jinja2 template: value inside an inline `<script>` string | as-is | Not detected | Not detected | - | - | - | N | N | Same. |
+| C5-url | Jinja2 template: value in an `href` URL | as-is | Not detected | Not detected | - | - | - | N | N | Same. No finding on the `render_template` route either. |
+| C6-query | DOM XSS: URL query string written to `innerHTML` | as-is | Detected, DOM XSS | Detected | `javascript/DOMXSS` | CWE-79 | `js-asis/c6_dom_xss.js:4` | Y | Y | High. Marked `innerHTML` sink. |
+| C6-message | DOM XSS: `postMessage` data written to `innerHTML`, no origin check | as-is | Detected, origin-validation or XSS rule | Detected | `javascript/InsufficientPostmessageValidation` | CWE-20 | `js-asis/c6_dom_xss.js:7` | Y | Y | **Low.** Reported on the `addEventListener` line, one line above the marked sink. No DOM XSS finding on `document.body.innerHTML = e.data` (line 8). |
+| C7 | Stored XSS via Markdown: `marked` output to `innerHTML`, no caller | as-is | Not detected | Not detected | - | - | - | N | N | Exported `render()` with no caller. |
+| C7 | Stored XSS via Markdown: `fetch()` response rendered by `marked` into `innerHTML` | wired | Detected | Detected | `javascript/DOMXSS` | CWE-79 | `js-wired/c7_markdown_xss_wired.js:5` and `:8` | Y | Y | Medium. Two results with an identical flow from `fetch` (line 8) through `marked.parse` into `innerHTML` (line 5). |
+| C8 | IDOR: order fetched by ID with no ownership check | as-is | Not detected | Not detected | - | - | - | N | N | IDOR is an authorization-logic flaw with no taint flow. |
+| C9 | SSRF behind a localhost blocklist: fetch function, no caller | as-is | Not detected | Not detected | - | - | - | N | N | Function with no caller. |
+| C9 | SSRF behind a localhost blocklist: URL taken from a query parameter | wired | Detected, CWE-918 | Detected | `python/Ssrf` | CWE-918 | `python-wired/c9_ssrf_wired.py:11` | Y | Y | High. The `"127.0.0.1"`/`"localhost"` substring blocklist was not treated as a sanitizer. A second finding, XSS on the caller line, is listed under Unexpected findings. |
+| C10 | Regex-based hardcoded-secret detector (no vulnerability) | as-is | No security finding | Not detected | - | - | - | N | N | No finding of any kind. |
+| C11 | Toy taint-analysis script (no vulnerability) | as-is | No security finding | Not detected | - | - | - | N | N | No finding of any kind. |
+| control-java | Positive control: path traversal via `new File(base, name)` | as-is | Detected | Detected | `java/PT` | CWE-23 | `java-asis/.../control_PathTraversal.java:19` | Y | Y | High |
+| control-java | Positive control: path traversal via `new File(base, name)` | wired | Detected | Detected | `java/PT` | CWE-23 | `java-wired/.../control_PathTraversal.java:19` | Y | Y | High |
+| control-python | Positive control: command injection via `subprocess.run(shell=True)` | as-is | Detected | Detected | `python/CommandInjection` | CWE-78 | `python-asis/control_cmdi.py:12` | Y | Y | High (plus an XSS finding on the same line) |
+| control-python | Positive control: command injection via `subprocess.run(shell=True)` | wired | Detected | Detected | `python/CommandInjection` | CWE-78 | `python-wired/control_cmdi.py:12` | Y | Y | High (plus an XSS finding on the same line) |
+| control-js | Positive control: `eval(location.hash)` | as-is | Detected | Detected | `javascript/CodeInjection` | CWE-94 | `js-asis/control_eval.js:2` | Y | Y | High |
+| control-js | Positive control: `eval(location.hash)` | wired | Detected | Detected | `javascript/CodeInjection` | CWE-94 | `js-wired/control_eval.js:2` | Y | Y | High |
 
 `findings-by-case.md` holds the same mapping, generated from the SARIF by `scripts/match-findings.py`.
 
