@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- CASE:C2 MyBatis ${} and dynamic ORDER BY. Snyk Customer <select> is verbatim. -->
+<mapper namespace="com.example.asis.mapper.OrderMapper">
+<select id="list" resultType="Order">
+  SELECT * FROM orders
+  WHERE owner_id = #{ownerId}
+  ORDER BY ${sortField} ${sortDir} <!-- CASE:C2 SINK -->
+</select>
+</mapper>

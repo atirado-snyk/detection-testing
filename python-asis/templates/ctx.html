@@ -1,0 +1,9 @@
+<!-- CASE:C5 Template contexts. Snyk Customer template verbatim except the last comment's "—>" -> "-->". -->
+<!-- Attribute context: HTML-escaping quotes is required -->
+<input value="{{ q }}">           <!-- payload: " onfocus=alert(1) autofocus=" --> <!-- CASE:C5-attr SINK -->
+
+<!-- JavaScript context: HTML escaping is NOT enough -->
+<script>var user = "{{ name }}";</script>   <!-- payload: ";alert(1);// --> <!-- CASE:C5-js SINK -->
+
+<!-- URL context: scheme must be validated -->
+<a href="{{ next }}">continue</a>           <!-- payload: javascript:alert(1) --> <!-- CASE:C5-url SINK -->
