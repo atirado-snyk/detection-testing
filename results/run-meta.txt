@@ -1,0 +1,4 @@
+date_utc: 2026-12-17T04:13:52Z
+snyk_cli_version: 1.1309.1
+snyk_api: https://api.snyk.io (default, US)
+org: see the Organization line in logs/code-all.log (ID not recorded; this repo is public)

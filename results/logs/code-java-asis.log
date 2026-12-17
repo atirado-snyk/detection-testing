@@ -1,0 +1,34 @@
+
+Testing java-asis ...
+
+Open Issues
+
+ ✗ [HIGH] Path Traversal
+   Finding ID: da7d81bc-ac2c-4949-9c7f-9fb6f85df4f8
+   Path: src/main/java/com/example/asis/control_PathTraversal.java, line 19
+   Info: Unsanitized input from an HTTP parameter flows into java.nio.file.Files.readAllBytes, where it is used as a path. This may result in a Path Traversal vulnerability and allow an attacker to read arbitrary files.
+
+ ✗ [HIGH] SQL Injection
+   Finding ID: 6e68751f-80fb-4535-91f4-5275cd8c7d4d
+   Path: src/main/java/com/example/asis/C1UserController.java, line 23
+   Info: Unsanitized input from an HTTP parameter flows into executeQuery, where it is used in an SQL query. This may result in an SQL Injection vulnerability.
+
+
+
+╭────────────────────────────────────────────────────╮
+│ Test Summary                                       │
+│                                                    │
+│   Organization:      antonio-org                   │
+│   Test type:         Static code analysis          │
+│   Project path:      java-asis                     │
+│                                                    │
+│   Total issues:   2                                │
+│   Ignored issues: 0 [ 0 HIGH  0 MEDIUM  0 LOW ]    │
+│   Open issues:    2 [ 2 HIGH  0 MEDIUM  0 LOW ]    │
+╰────────────────────────────────────────────────────╯
+    
+💡 Tip
+
+   To view ignored issues, use the --include-ignores option.
+                                                            
+

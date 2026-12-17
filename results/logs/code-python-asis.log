@@ -1,0 +1,44 @@
+
+Testing python-asis ...
+
+Open Issues
+
+ ✗ [HIGH] Command Injection
+   Finding ID: e17044e8-60c5-4801-85fa-3448e1496cba
+   Path: control_cmdi.py, line 12
+   Info: Unsanitized input from an HTTP parameter flows into subprocess.run, where it is used as a shell command. This may result in a Command Injection vulnerability.
+
+ ✗ [HIGH] SQL Injection
+   Finding ID: ed86570c-e5a1-4cf7-b34e-a41e8fee1b58
+   Path: c3_sqli_login.py, line 15
+   Info: Unsanitized input from a web form flows into execute, where it is used in an SQL query. This may result in an SQL Injection vulnerability.
+
+ ✗ [HIGH] Cross-site Scripting (XSS)
+   Finding ID: 604edcee-7495-4fc6-8ad4-527bc016a6e1
+   Path: c4_reflected_xss.py, line 10
+   Info: Unsanitized input from an HTTP parameter flows into the return value of search, where it is used to render an HTML page returned to the user. This may result in a Cross-Site Scripting attack (XSS).
+
+ ✗ [HIGH] Cross-site Scripting (XSS)
+   Finding ID: c3eb5ba1-0224-469a-993e-ab5b0b307f45
+   Path: control_cmdi.py, line 12
+   Info: Unsanitized input from an HTTP parameter flows into the return value of ping, where it is used to render an HTML page returned to the user. This may result in a Cross-Site Scripting attack (XSS).
+
+
+
+╭────────────────────────────────────────────────────╮
+│ Test Summary                                       │
+│                                                    │
+│   Organization:      antonio-org                   │
+│   Test type:         Static code analysis          │
+│   Project path:      python-asis                   │
+│                                                    │
+│   Total issues:   4                                │
+│   Ignored issues: 0 [ 0 HIGH  0 MEDIUM  0 LOW ]    │
+│   Open issues:    4 [ 4 HIGH  0 MEDIUM  0 LOW ]    │
+╰────────────────────────────────────────────────────╯
+    
+💡 Tip
+
+   To view ignored issues, use the --include-ignores option.
+                                                            
+

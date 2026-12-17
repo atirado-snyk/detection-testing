@@ -1,0 +1,39 @@
+
+Testing js-wired ...
+
+Open Issues
+
+ ✗ [MEDIUM] DOM-based Cross-site Scripting (XSS)
+   Finding ID: 42fd20ba-703e-47af-82df-77d2b515d660
+   Path: c7_markdown_xss_wired.js, line 5
+   Info: Unsanitized input from data from a remote resource flows into innerHTML, where it is used to dynamically construct the HTML page on client side. This may result in a DOM Based Cross-Site Scripting attack (DOMXSS).
+
+ ✗ [MEDIUM] DOM-based Cross-site Scripting (XSS)
+   Finding ID: 0e044555-66dd-451e-9122-a711459a3799
+   Path: c7_markdown_xss_wired.js, line 8
+   Info: Unsanitized input from data from a remote resource flows into innerHTML, where it is used to dynamically construct the HTML page on client side. This may result in a DOM Based Cross-Site Scripting attack (DOMXSS).
+
+ ✗ [HIGH] Code Injection
+   Finding ID: e41dda30-e238-445d-afe7-c679be916951
+   Path: control_eval.js, line 2
+   Info: Unsanitized input from the document location flows into eval, where it is executed as JavaScript code. This may result in a Code Injection vulnerability.
+
+
+
+╭────────────────────────────────────────────────────╮
+│ Test Summary                                       │
+│                                                    │
+│   Organization:      antonio-org                   │
+│   Test type:         Static code analysis          │
+│   Project path:      js-wired                      │
+│                                                    │
+│   Total issues:   3                                │
+│   Ignored issues: 0 [ 0 HIGH  0 MEDIUM  0 LOW ]    │
+│   Open issues:    3 [ 1 HIGH  2 MEDIUM  0 LOW ]    │
+╰────────────────────────────────────────────────────╯
+    
+💡 Tip
+
+   To view ignored issues, use the --include-ignores option.
+                                                            
+

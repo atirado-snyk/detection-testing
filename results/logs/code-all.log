@@ -1,0 +1,109 @@
+
+Testing /home/user/atirado-snyk/detection-testing ...
+
+Open Issues
+
+ ✗ [LOW] Insufficient postMessage Validation
+   Finding ID: fe979fa3-c561-49db-9a48-c3811d705b30
+   Path: js-asis/c6_dom_xss.js, line 7
+   Info: The origin of the received message is not checked. This means any site (even malicious) can send message to this window. If you don't expect this, consider checking the origin of sender.
+
+ ✗ [MEDIUM] DOM-based Cross-site Scripting (XSS)
+   Finding ID: 42fd20ba-703e-47af-82df-77d2b515d660
+   Path: js-wired/c7_markdown_xss_wired.js, line 5
+   Info: Unsanitized input from data from a remote resource flows into innerHTML, where it is used to dynamically construct the HTML page on client side. This may result in a DOM Based Cross-Site Scripting attack (DOMXSS).
+
+ ✗ [MEDIUM] DOM-based Cross-site Scripting (XSS)
+   Finding ID: 0e044555-66dd-451e-9122-a711459a3799
+   Path: js-wired/c7_markdown_xss_wired.js, line 8
+   Info: Unsanitized input from data from a remote resource flows into innerHTML, where it is used to dynamically construct the HTML page on client side. This may result in a DOM Based Cross-Site Scripting attack (DOMXSS).
+
+ ✗ [HIGH] DOM-based Cross-site Scripting (XSS)
+   Finding ID: edfdac2d-fc4c-45dd-8e7d-c57165d7cd9c
+   Path: js-asis/c6_dom_xss.js, line 4
+   Info: Unsanitized input from the document location flows into innerHTML, where it is used to dynamically construct the HTML page on client side. This may result in a DOM Based Cross-Site Scripting attack (DOMXSS).
+
+ ✗ [HIGH] SQL Injection
+   Finding ID: 6e68751f-80fb-4535-91f4-5275cd8c7d4d
+   Path: java-asis/src/main/java/com/example/asis/C1UserController.java, line 23
+   Info: Unsanitized input from an HTTP parameter flows into executeQuery, where it is used in an SQL query. This may result in an SQL Injection vulnerability.
+
+ ✗ [HIGH] Cross-site Scripting (XSS)
+   Finding ID: fdcec1ae-ac61-4039-a435-f5fb6bebbbc1
+   Path: python-wired/c9_ssrf_wired.py, line 17
+   Info: Unsanitized input from an HTTP parameter flows into the return value of fetch_route, where it is used to render an HTML page returned to the user. This may result in a Cross-Site Scripting attack (XSS).
+
+ ✗ [HIGH] Code Injection
+   Finding ID: e41dda30-e238-445d-afe7-c679be916951
+   Path: js-asis/control_eval.js, line 2
+   Info: Unsanitized input from the document location flows into eval, where it is executed as JavaScript code. This may result in a Code Injection vulnerability.
+
+ ✗ [HIGH] Code Injection
+   Finding ID: a6b96c11-5950-4646-bc75-d9b4b0bc09e6
+   Path: js-wired/control_eval.js, line 2
+   Info: Unsanitized input from the document location flows into eval, where it is executed as JavaScript code. This may result in a Code Injection vulnerability.
+
+ ✗ [HIGH] Path Traversal
+   Finding ID: da7d81bc-ac2c-4949-9c7f-9fb6f85df4f8
+   Path: java-asis/src/main/java/com/example/asis/control_PathTraversal.java, line 19
+   Info: Unsanitized input from an HTTP parameter flows into java.nio.file.Files.readAllBytes, where it is used as a path. This may result in a Path Traversal vulnerability and allow an attacker to read arbitrary files.
+
+ ✗ [HIGH] Cross-site Scripting (XSS)
+   Finding ID: c3eb5ba1-0224-469a-993e-ab5b0b307f45
+   Path: python-asis/control_cmdi.py, line 12
+   Info: Unsanitized input from an HTTP parameter flows into the return value of ping, where it is used to render an HTML page returned to the user. This may result in a Cross-Site Scripting attack (XSS).
+
+ ✗ [HIGH] Cross-site Scripting (XSS)
+   Finding ID: 8732ff7a-9e10-4fe3-8305-36f99a94b3fb
+   Path: python-wired/control_cmdi.py, line 12
+   Info: Unsanitized input from an HTTP parameter flows into the return value of ping, where it is used to render an HTML page returned to the user. This may result in a Cross-Site Scripting attack (XSS).
+
+ ✗ [HIGH] Path Traversal
+   Finding ID: ee17e6b7-ed99-4e51-9455-9020af829aaa
+   Path: java-wired/src/main/java/com/example/wired/control_PathTraversal.java, line 19
+   Info: Unsanitized input from an HTTP parameter flows into java.nio.file.Files.readAllBytes, where it is used as a path. This may result in a Path Traversal vulnerability and allow an attacker to read arbitrary files.
+
+ ✗ [HIGH] Command Injection
+   Finding ID: e17044e8-60c5-4801-85fa-3448e1496cba
+   Path: python-asis/control_cmdi.py, line 12
+   Info: Unsanitized input from an HTTP parameter flows into subprocess.run, where it is used as a shell command. This may result in a Command Injection vulnerability.
+
+ ✗ [HIGH] Command Injection
+   Finding ID: c8ab3467-2f20-456e-8711-7db3d64f01ef
+   Path: python-wired/control_cmdi.py, line 12
+   Info: Unsanitized input from an HTTP parameter flows into subprocess.run, where it is used as a shell command. This may result in a Command Injection vulnerability.
+
+ ✗ [HIGH] SQL Injection
+   Finding ID: ed86570c-e5a1-4cf7-b34e-a41e8fee1b58
+   Path: python-asis/c3_sqli_login.py, line 15
+   Info: Unsanitized input from a web form flows into execute, where it is used in an SQL query. This may result in an SQL Injection vulnerability.
+
+ ✗ [HIGH] Server-Side Request Forgery (SSRF)
+   Finding ID: 4c54edcf-efb2-4b2e-b0ef-31ee8017278a
+   Path: python-wired/c9_ssrf_wired.py, line 11
+   Info: Unsanitized input from an HTTP parameter flows into requests.get, where it is used as an URL to perform a request. This may result in a Server-Side Request Forgery vulnerability.
+
+ ✗ [HIGH] Cross-site Scripting (XSS)
+   Finding ID: 604edcee-7495-4fc6-8ad4-527bc016a6e1
+   Path: python-asis/c4_reflected_xss.py, line 10
+   Info: Unsanitized input from an HTTP parameter flows into the return value of search, where it is used to render an HTML page returned to the user. This may result in a Cross-Site Scripting attack (XSS).
+
+
+
+╭───────────────────────────────────────────────────────────────────╮
+│ Test Summary                                                      │
+│                                                                   │
+│   Organization:      antonio-org                                  │
+│   Test type:         Static code analysis                         │
+│   Project path:      /home/user/atirado-snyk/detection-testing    │
+│                                                                   │
+│   Total issues:   17                                              │
+│   Ignored issues: 0 [ 0 HIGH  0 MEDIUM  0 LOW ]                   │
+│   Open issues:    17 [ 14 HIGH  2 MEDIUM  1 LOW ]                 │
+╰───────────────────────────────────────────────────────────────────╯
+    
+💡 Tip
+
+   To view ignored issues, use the --include-ignores option.
+                                                            
+

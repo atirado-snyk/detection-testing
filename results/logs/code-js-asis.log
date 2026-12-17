@@ -1,0 +1,39 @@
+
+Testing js-asis ...
+
+Open Issues
+
+ ✗ [LOW] Insufficient postMessage Validation
+   Finding ID: fe979fa3-c561-49db-9a48-c3811d705b30
+   Path: c6_dom_xss.js, line 7
+   Info: The origin of the received message is not checked. This means any site (even malicious) can send message to this window. If you don't expect this, consider checking the origin of sender.
+
+ ✗ [HIGH] Code Injection
+   Finding ID: e41dda30-e238-445d-afe7-c679be916951
+   Path: control_eval.js, line 2
+   Info: Unsanitized input from the document location flows into eval, where it is executed as JavaScript code. This may result in a Code Injection vulnerability.
+
+ ✗ [HIGH] DOM-based Cross-site Scripting (XSS)
+   Finding ID: edfdac2d-fc4c-45dd-8e7d-c57165d7cd9c
+   Path: c6_dom_xss.js, line 4
+   Info: Unsanitized input from the document location flows into innerHTML, where it is used to dynamically construct the HTML page on client side. This may result in a DOM Based Cross-Site Scripting attack (DOMXSS).
+
+
+
+╭────────────────────────────────────────────────────╮
+│ Test Summary                                       │
+│                                                    │
+│   Organization:      antonio-org                   │
+│   Test type:         Static code analysis          │
+│   Project path:      js-asis                       │
+│                                                    │
+│   Total issues:   3                                │
+│   Ignored issues: 0 [ 0 HIGH  0 MEDIUM  0 LOW ]    │
+│   Open issues:    3 [ 2 HIGH  0 MEDIUM  1 LOW ]    │
+╰────────────────────────────────────────────────────╯
+    
+💡 Tip
+
+   To view ignored issues, use the --include-ignores option.
+                                                            
+
